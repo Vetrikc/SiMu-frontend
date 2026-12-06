@@ -30,11 +30,14 @@ public class BackendClient {
     private final RestClient restClient;
     private final SessionAuthStore authStore;
     private final ObjectMapper objectMapper;
+    private final Messages messages;
 
-    public BackendClient(RestClient backendRestClient, SessionAuthStore authStore, ObjectMapper objectMapper) {
+    public BackendClient(RestClient backendRestClient, SessionAuthStore authStore,
+                         ObjectMapper objectMapper, Messages messages) {
         this.restClient = backendRestClient;
         this.authStore = authStore;
         this.objectMapper = objectMapper;
+        this.messages = messages;
     }
 
     public <T> T get(String path, Class<T> type) {
@@ -141,7 +144,7 @@ public class BackendClient {
 
     private BackendException unavailable(RestClientException e) {
         log.warn("Backend is unreachable: {}", e.getMessage());
-        return new BackendException(503, "BACKEND_UNAVAILABLE", Messages.humanize("BACKEND_UNAVAILABLE", null));
+        return new BackendException(503, "BACKEND_UNAVAILABLE", messages.humanize("BACKEND_UNAVAILABLE", null));
     }
 
     private BackendException translate(HttpClientErrorException e) {
@@ -158,6 +161,6 @@ public class BackendClient {
         } catch (Exception ignored) {
             // body is not the JSON error contract - keep the status text
         }
-        return new BackendException(e.getStatusCode().value(), code, Messages.humanize(code, message));
+        return new BackendException(e.getStatusCode().value(), code, messages.humanize(code, message));
     }
 }

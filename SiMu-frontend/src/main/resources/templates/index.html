@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Главная')}"></head>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{page.index})}"></head>
 <body class="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white">
 <div class="mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-8">
 
@@ -10,35 +10,27 @@
             <span class="text-xl font-semibold tracking-tight">SiMu</span>
         </div>
         <div class="flex items-center gap-2 text-sm">
-            <a th:href="@{/signin}" class="rounded-xl px-4 py-2 transition hover:bg-white/10">Войти</a>
+            <div th:replace="~{fragments/layout :: langSwitch}"></div>
+            <a th:href="@{/signin}" class="rounded-xl px-4 py-2 transition hover:bg-white/10" th:text="#{auth.signin.action}">Войти</a>
             <a th:href="@{/signup}"
-               class="rounded-xl bg-white px-4 py-2 font-medium text-indigo-700 transition hover:bg-white/90">
-                Создать аккаунт
-            </a>
+               class="rounded-xl bg-white px-4 py-2 font-medium text-indigo-700 transition hover:bg-white/90"
+               th:text="#{auth.signup.link}">Создать аккаунт</a>
         </div>
     </header>
 
     <main class="my-auto grid gap-12 py-16 md:grid-cols-2 md:items-center">
         <section class="space-y-6">
-            <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-wider">
-                Музыка без лишнего
-            </p>
-            <h1 class="text-4xl font-bold leading-tight md:text-5xl">
-                Своя библиотека,<br>свои плейлисты
-            </h1>
-            <p class="max-w-md text-white/80">
-                Загружайте треки, собирайте плейлисты и слушайте прямо в браузере.
-                Аккаунт защищён JWT с обновляемыми токенами, вход — по паролю или через Google.
-            </p>
+            <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-wider"
+               th:text="#{index.badge}">Музыка без лишнего</p>
+            <h1 class="text-4xl font-bold leading-tight md:text-5xl" th:text="#{index.title}">Своя библиотека, свои плейлисты</h1>
+            <p class="max-w-md text-white/80" th:text="#{index.subtitle}"></p>
             <div class="flex flex-wrap gap-3">
                 <a th:href="@{/signup}"
-                   class="rounded-xl bg-white px-6 py-3 font-medium text-indigo-700 transition hover:bg-white/90">
-                    Начать бесплатно
-                </a>
+                   class="rounded-xl bg-white px-6 py-3 font-medium text-indigo-700 transition hover:bg-white/90"
+                   th:text="#{index.start}">Начать бесплатно</a>
                 <a th:href="@{/signin}"
-                   class="rounded-xl border border-white/30 px-6 py-3 font-medium transition hover:bg-white/10">
-                    У меня есть аккаунт
-                </a>
+                   class="rounded-xl border border-white/30 px-6 py-3 font-medium transition hover:bg-white/10"
+                   th:text="#{index.have}">У меня есть аккаунт</a>
             </div>
         </section>
 
@@ -61,21 +53,17 @@
             </div>
             <ul class="mt-6 space-y-2 text-sm text-white/80">
                 <li class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
-                    <span>Загрузка треков в S3-хранилище</span><span>01</span>
+                    <span th:text="#{index.feature1}">Загрузка треков в S3-хранилище</span><span>01</span>
                 </li>
                 <li class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
-                    <span>Плейлисты и очередь</span><span>02</span>
+                    <span th:text="#{index.feature2}">Плейлисты и очередь</span><span>02</span>
                 </li>
                 <li class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
-                    <span>Вход через Google</span><span>03</span>
+                    <span th:text="#{index.feature3}">Вход через Google</span><span>03</span>
                 </li>
             </ul>
         </section>
     </main>
-
-    <footer class="border-t border-white/20 pt-6 text-sm text-white/70">
-        SiMu · учебный проект на Spring Boot и Tailwind CSS
-    </footer>
 </div>
 </body>
 </html>

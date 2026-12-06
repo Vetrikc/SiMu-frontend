@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Плейлисты')}"></head>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{page.playlists})}"></head>
 <body class="bg-ink text-gray-100">
 <div class="flex min-h-screen">
     <aside th:replace="~{fragments/layout :: sidebar('playlists')}"></aside>
@@ -11,23 +11,22 @@
         <main class="flex-1 px-4 py-6 pb-32 md:px-10 md:py-8">
             <div th:replace="~{fragments/layout :: flash}"></div>
 
-            <h1 class="text-2xl font-semibold md:text-3xl">Плейлисты</h1>
-            <p class="mt-1 text-sm text-muted">Соберите треки в подборки — они привязаны к вашему аккаунту.</p>
+            <h1 class="text-2xl font-semibold md:text-3xl" th:text="#{playlists.title}">Плейлисты</h1>
+            <p class="mt-1 text-sm text-muted" th:text="#{playlists.subtitle}">Соберите треки в подборки — они привязаны к вашему аккаунту.</p>
 
             <form th:action="@{/playlists}" method="post"
                   class="mt-6 flex max-w-xl flex-wrap gap-3 rounded-2xl border border-line bg-panel p-4">
-                <input name="name" type="text" required maxlength="120" placeholder="Название плейлиста"
+                <input name="name" type="text" required maxlength="120" th:placeholder="#{playlists.placeholder}" placeholder="Название плейлиста"
                        class="min-w-0 flex-1 rounded-xl border border-line bg-ink px-4 py-2.5 text-sm outline-none transition placeholder:text-muted focus:border-indigo-500">
                 <button type="submit"
-                        class="rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 px-4 py-2.5 text-sm font-medium transition hover:opacity-90">
-                    Создать
-                </button>
+                        class="rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 px-4 py-2.5 text-sm font-medium transition hover:opacity-90"
+                        th:text="#{playlists.create}">Создать</button>
             </form>
 
             <div th:if="${#lists.isEmpty(playlists)}"
                  class="mt-6 rounded-2xl border border-dashed border-line bg-panel/60 p-10 text-center">
-                <p class="text-lg font-medium">Плейлистов пока нет</p>
-                <p class="mt-1 text-sm text-muted">Создайте первый — например, «Любимое» или «Для тренировки».</p>
+                <p class="text-lg font-medium" th:text="#{playlists.empty.title}">Плейлистов пока нет</p>
+                <p class="mt-1 text-sm text-muted" th:text="#{playlists.empty.text}"></p>
             </div>
 
             <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -38,7 +37,7 @@
                         <div class="min-w-0">
                             <p class="truncate font-medium" th:text="${playlist.name}">name</p>
                             <p class="text-sm text-muted">
-                                <span th:text="${#lists.size(playlist.tracks)}">0</span> треков
+                                <span th:text="${#lists.size(playlist.tracks)}">0</span> <span th:text="#{playlists.tracks}">треков</span>
                             </p>
                         </div>
                     </div>

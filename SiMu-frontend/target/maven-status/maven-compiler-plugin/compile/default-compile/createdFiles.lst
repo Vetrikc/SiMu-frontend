@@ -21,6 +21,7 @@ org\simu\client\dto\ResetPasswordRequest.class
 org\simu\client\api\MusicApi$1.class
 org\simu\client\session\SessionAuth.class
 org\simu\client\dto\PlaylistRequest.class
+org\simu\client\config\AppConfig$1.class
 org\simu\client\dto\MeResponse.class
 org\simu\client\web\HomeController.class
 org\simu\client\dto\MusicUpload.class

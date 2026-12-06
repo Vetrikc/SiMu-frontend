@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,15 @@
 
 <body class="bg-ink text-gray-100 antialiased">
 
+<!-- Language switcher: ?lang=ru / ?lang=en keeps the current page -->
+<div th:fragment="langSwitch" class="flex items-center gap-1 text-xs text-muted">
+    <a th:href="@{''(lang='ru')}" class="rounded-lg px-2 py-1 transition hover:bg-white/10 hover:text-white"
+       th:text="#{lang.ru}">RU</a>
+    <span class="opacity-40">/</span>
+    <a th:href="@{''(lang='en')}" class="rounded-lg px-2 py-1 transition hover:bg-white/10 hover:text-white"
+       th:text="#{lang.en}">EN</a>
+</div>
+
 <!-- Sidebar of the signed-in application -->
 <aside th:fragment="sidebar(active)"
        class="hidden w-64 shrink-0 flex-col gap-1 border-r border-line bg-panel p-5 md:flex sticky top-0 h-screen">
@@ -34,16 +43,16 @@
     </a>
 
     <nav class="flex flex-col gap-1 text-sm">
-        <a th:href="@{/home}"
+        <a th:href="@{/home}" th:text="#{nav.library}"
            th:classappend="${active == 'home'} ? 'bg-white/10 text-white' : 'text-muted hover:bg-white/5 hover:text-white'"
            class="rounded-xl px-3 py-2 transition">Библиотека</a>
-        <a th:href="@{/playlists}"
+        <a th:href="@{/playlists}" th:text="#{nav.playlists}"
            th:classappend="${active == 'playlists'} ? 'bg-white/10 text-white' : 'text-muted hover:bg-white/5 hover:text-white'"
            class="rounded-xl px-3 py-2 transition">Плейлисты</a>
-        <a th:href="@{/upload}"
+        <a th:href="@{/upload}" th:text="#{nav.upload}"
            th:classappend="${active == 'upload'} ? 'bg-white/10 text-white' : 'text-muted hover:bg-white/5 hover:text-white'"
            class="rounded-xl px-3 py-2 transition">Загрузить трек</a>
-        <a th:href="@{/profile}"
+        <a th:href="@{/profile}" th:text="#{nav.profile}"
            th:classappend="${active == 'profile'} ? 'bg-white/10 text-white' : 'text-muted hover:bg-white/5 hover:text-white'"
            class="rounded-xl px-3 py-2 transition">Профиль</a>
     </nav>
@@ -54,11 +63,12 @@
                   th:text="${#strings.substring(currentUser ?: '?', 0, 1).toUpperCase()}">U</span>
             <div class="min-w-0">
                 <p class="truncate text-sm font-medium" th:text="${currentUser}">username</p>
-                <p class="text-xs text-muted">в аккаунте</p>
+                <p class="text-xs text-muted" th:text="#{nav.inAccount}">в аккаунте</p>
             </div>
         </div>
+        <div class="mb-3" th:replace="~{fragments/layout :: langSwitch}"></div>
         <form th:action="@{/logout}" method="post">
-            <button type="submit"
+            <button type="submit" th:text="#{nav.logout}"
                     class="w-full rounded-xl border border-line px-3 py-2 text-sm text-muted transition hover:bg-white/5 hover:text-white">
                 Выйти
             </button>
@@ -73,9 +83,10 @@
         SiMu
     </a>
     <div class="flex items-center gap-3 text-sm text-muted">
-        <a th:href="@{/home}" class="hover:text-white">Библиотека</a>
-        <a th:href="@{/playlists}" class="hover:text-white">Плейлисты</a>
-        <a th:href="@{/profile}" class="hover:text-white">Профиль</a>
+        <a th:href="@{/home}" class="hover:text-white" th:text="#{nav.library}">Библиотека</a>
+        <a th:href="@{/playlists}" class="hover:text-white" th:text="#{nav.playlists}">Плейлисты</a>
+        <a th:href="@{/profile}" class="hover:text-white" th:text="#{nav.profile}">Профиль</a>
+        <a th:href="@{''(lang='en')}" class="rounded px-1 hover:text-white">EN</a>
     </div>
 </nav>
 
@@ -93,8 +104,8 @@
 <div th:fragment="player" class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-panel/95 backdrop-blur">
     <div class="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
         <div class="min-w-0 flex-1">
-            <p id="player-title" class="truncate text-sm font-medium text-gray-200">Ничего не играет</p>
-            <p id="player-subtitle" class="truncate text-xs text-muted">Выберите трек в библиотеке</p>
+            <p id="player-title" class="truncate text-sm font-medium text-gray-200" th:text="#{player.nothing}">Ничего не играет</p>
+            <p id="player-subtitle" class="truncate text-xs text-muted" th:text="#{player.choose}">Выберите трек в библиотеке</p>
         </div>
         <audio id="player" class="w-full max-w-md" controls preload="none"></audio>
     </div>
