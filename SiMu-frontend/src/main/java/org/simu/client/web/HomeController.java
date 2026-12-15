@@ -1,6 +1,7 @@
 package org.simu.client.web;
 
 import org.simu.client.api.MusicApi;
+import org.simu.client.api.Messages;
 import org.simu.client.api.UserApi;
 import org.simu.client.dto.MusicDto;
 import org.simu.client.session.SessionAuthStore;
@@ -21,11 +22,13 @@ public class HomeController {
     private final MusicApi musicApi;
     private final UserApi userApi;
     private final SessionAuthStore session;
+    private final Messages messages;
 
-    public HomeController(MusicApi musicApi, UserApi userApi, SessionAuthStore session) {
+    public HomeController(MusicApi musicApi, UserApi userApi, SessionAuthStore session, Messages messages) {
         this.musicApi = musicApi;
         this.userApi = userApi;
         this.session = session;
+        this.messages = messages;
     }
 
     @GetMapping("/")
@@ -69,11 +72,11 @@ public class HomeController {
             return "redirect:/signin";
         }
         if (file == null || file.isEmpty()) {
-            flash.addFlashAttribute("error", "Выберите файл трека");
+            flash.addFlashAttribute("error", messages.text("flash.upload.noFile"));
             return "redirect:/upload";
         }
         MusicDto created = musicApi.upload(name, artist, file);
-        flash.addFlashAttribute("success", "Трек «" + created.name() + "» загружен");
+        flash.addFlashAttribute("success", messages.text("flash.upload.done", created.name()));
         return "redirect:/music/" + created.id();
     }
 
@@ -83,7 +86,7 @@ public class HomeController {
             return "redirect:/signin";
         }
         musicApi.delete(id);
-        flash.addFlashAttribute("success", "Трек удалён");
+        flash.addFlashAttribute("success", messages.text("flash.music.deleted"));
         return "redirect:/home";
     }
 }

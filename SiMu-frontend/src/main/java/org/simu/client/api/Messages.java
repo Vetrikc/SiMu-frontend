@@ -17,6 +17,13 @@ public class Messages {
         this.messageSource = messageSource;
     }
 
+    /**
+     * Localized UI text for a message key, used for flash notifications.
+     */
+    public String text(String key, Object... args) {
+        return messageSource.getMessage(key, args, key, LocaleContextHolder.getLocale());
+    }
+
     public String humanize(String code, String fallback) {
         if (code != null) {
             String key = "error." + code;

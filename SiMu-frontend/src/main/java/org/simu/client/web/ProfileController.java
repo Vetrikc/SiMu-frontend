@@ -1,6 +1,7 @@
 package org.simu.client.web;
 
 import org.simu.client.api.AuthApi;
+import org.simu.client.api.Messages;
 import org.simu.client.api.UserApi;
 import org.simu.client.session.SessionAuthStore;
 import org.springframework.stereotype.Controller;
@@ -16,11 +17,13 @@ public class ProfileController {
     private final AuthApi authApi;
     private final UserApi userApi;
     private final SessionAuthStore session;
+    private final Messages messages;
 
-    public ProfileController(AuthApi authApi, UserApi userApi, SessionAuthStore session) {
+    public ProfileController(AuthApi authApi, UserApi userApi, SessionAuthStore session, Messages messages) {
         this.authApi = authApi;
         this.userApi = userApi;
         this.session = session;
+        this.messages = messages;
     }
 
     @GetMapping("/profile")
@@ -45,7 +48,7 @@ public class ProfileController {
         }
         userApi.deleteAccount();
         session.clear();
-        flash.addFlashAttribute("success", "Аккаунт удалён. Данные сохранены в архиве и недоступны.");
+        flash.addFlashAttribute("success", messages.text("flash.account.deleted"));
         return "redirect:/";
     }
 }

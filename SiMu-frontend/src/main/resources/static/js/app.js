@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // autoplay may be blocked until the user interacts - the controls stay usable
             });
             if (title) {
-                title.textContent = button.dataset.title || 'Трек';
+                title.textContent = button.dataset.title || '';
             }
             if (subtitle) {
                 subtitle.textContent = button.dataset.artist || '';

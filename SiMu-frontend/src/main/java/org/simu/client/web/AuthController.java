@@ -1,6 +1,7 @@
 package org.simu.client.web;
 
 import org.simu.client.api.AuthApi;
+import org.simu.client.api.Messages;
 import org.simu.client.dto.SigninResponse;
 import org.simu.client.dto.SignupResponse;
 import org.simu.client.session.SessionAuth;
@@ -19,10 +20,12 @@ public class AuthController {
 
     private final AuthApi authApi;
     private final SessionAuthStore session;
+    private final Messages messages;
 
-    public AuthController(AuthApi authApi, SessionAuthStore session) {
+    public AuthController(AuthApi authApi, SessionAuthStore session, Messages messages) {
         this.authApi = authApi;
         this.session = session;
+        this.messages = messages;
     }
 
     @GetMapping("/signin")
@@ -39,7 +42,7 @@ public class AuthController {
                          RedirectAttributes flash) {
         SigninResponse tokens = authApi.signin(username, password);
         store(tokens, username);
-        flash.addFlashAttribute("success", "С возвращением, " + username);
+        flash.addFlashAttribute("success", messages.text("flash.welcome", username));
         return "redirect:/home";
     }
 
@@ -60,7 +63,7 @@ public class AuthController {
         store(new SigninResponse(response.token(), response.refreshToken(),
                 response.expiresIn(), response.refreshExpiresIn()), username);
         flash.addFlashAttribute("success",
-                "Аккаунт создан. Мы отправили письмо для подтверждения e-mail.");
+                messages.text("flash.signup"));
         return "redirect:/home";
     }
 
@@ -74,7 +77,7 @@ public class AuthController {
             }
         });
         session.clear();
-        flash.addFlashAttribute("success", "Вы вышли из аккаунта");
+        flash.addFlashAttribute("success", messages.text("flash.logout"));
         return "redirect:/";
     }
 
@@ -87,7 +90,7 @@ public class AuthController {
     public String forgotPassword(@RequestParam String email, RedirectAttributes flash) {
         authApi.forgotPassword(email);
         flash.addFlashAttribute("success",
-                "Если такой адрес зарегистрирован, письмо со ссылкой уже отправлено.");
+                messages.text("flash.forgot.sent"));
         return "redirect:/signin";
     }
 
@@ -95,7 +98,7 @@ public class AuthController {
     public String resetPasswordPage(@RequestParam(required = false) String token, Model model,
                                     RedirectAttributes flash) {
         if (token == null || token.isBlank()) {
-            flash.addFlashAttribute("error", "В ссылке нет токена восстановления");
+            flash.addFlashAttribute("error", messages.text("flash.reset.noToken"));
             return "redirect:/signin";
         }
         model.addAttribute("token", token);
@@ -108,7 +111,7 @@ public class AuthController {
                                 RedirectAttributes flash) {
         authApi.resetPassword(token, newPassword);
         session.clear();
-        flash.addFlashAttribute("success", "Пароль обновлён. Войдите с новым паролем.");
+        flash.addFlashAttribute("success", messages.text("flash.reset.done"));
         return "redirect:/signin";
     }
 
@@ -118,11 +121,11 @@ public class AuthController {
     @GetMapping("/verify-email")
     public String verifyEmail(@RequestParam(required = false) String token, RedirectAttributes flash) {
         if (token == null || token.isBlank()) {
-            flash.addFlashAttribute("error", "В ссылке нет токена подтверждения");
+            flash.addFlashAttribute("error", messages.text("flash.verify.noToken"));
             return session.isAuthenticated() ? "redirect:/profile" : "redirect:/signin";
         }
         authApi.verifyEmail(token);
-        flash.addFlashAttribute("success", "E-mail подтверждён");
+        flash.addFlashAttribute("success", messages.text("flash.verify.done"));
         return session.isAuthenticated() ? "redirect:/profile" : "redirect:/signin";
     }
 

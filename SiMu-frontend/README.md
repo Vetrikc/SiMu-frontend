@@ -39,15 +39,28 @@ Pages:
 | `/reset-password` | `POST /api/v1/auth/reset-password` |
 | `/verify-email` | `POST /api/v1/auth/verify-email` |
 | `/logout` | `POST /api/v1/auth/logout` |
-| `/home` | `GET /api/v1/music`, `GET /api/v1/users/playlists` |
-| `/music/{id}` | `GET /api/v1/music/{id}`, `POST /api/v1/playlists/{id}/tracks/{musicId}` |
+| `/home` | `GET /api/v1/music`, `GET /api/v1/me/playlists` |
+| `/music/{id}` | `GET /api/v1/music/{id}`, `GET /api/v1/music`, `GET /api/v1/me/playlists`, `POST /api/v1/playlists/{playlistId}/tracks/{musicId}` |
 | `/upload` | `POST /api/v1/music` (multipart) |
-| `/playlists` | `GET/POST /api/v1/users/playlists` |
-| `/playlists/{id}` | `GET /api/v1/playlists/{id}`, `POST .../tracks/{musicId}`, `DELETE /api/v1/playlists/{id}` |
+| `/playlists` | `GET/POST /api/v1/me/playlists`, `GET /api/v1/music` |
+| `/playlists/{id}` | `GET /api/v1/playlists/{id}`, `GET /api/v1/music`, `POST /api/v1/playlists/{id}/tracks/{musicId}`, `DELETE /api/v1/playlists/{id}` |
 | `/profile` | `GET /api/v1/auth/me`, `GET /api/v1/users`, `DELETE /api/v1/users/me` |
 
 `DELETE` requests are sent from HTML forms through the application, which calls the backend with
 the proper HTTP method.
+
+The signing-in page redirects the browser to `GET /api/v1/auth/oauth2/google` on the backend;
+Google returns to auth-service, and the browser comes back to `/oauth2/callback` with a one-time
+ticket.
+
+## Localization
+
+The interface is available in Russian and English. The language is switched with the `?lang=ru` /
+`?lang=en` links in the header and is stored in the HTTP session (default is `ru`). Templates use
+`message keys`, backend error codes are translated through `Messages`, and flash notifications in
+controllers are taken from `messages_ru.properties` / `messages_en.properties` as well.
+
+To add a language, add `messages_<locale>.properties`; no template changes are required.
 
 ## Notes
 
