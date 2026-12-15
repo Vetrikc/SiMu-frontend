@@ -1,6 +1,7 @@
 package org.simu.client.web;
 
 import org.simu.client.api.MusicApi;
+import org.simu.client.api.Messages;
 import org.simu.client.api.PlaylistApi;
 import org.simu.client.api.UserApi;
 import org.simu.client.dto.MusicDto;
@@ -26,13 +27,15 @@ public class PlaylistController {
     private final UserApi userApi;
     private final MusicApi musicApi;
     private final SessionAuthStore session;
+    private final Messages messages;
 
     public PlaylistController(PlaylistApi playlistApi, UserApi userApi, MusicApi musicApi,
-                              SessionAuthStore session) {
+                              SessionAuthStore session, Messages messages) {
         this.playlistApi = playlistApi;
         this.userApi = userApi;
         this.musicApi = musicApi;
         this.session = session;
+        this.messages = messages;
     }
 
     @GetMapping("/playlists")
@@ -54,7 +57,7 @@ public class PlaylistController {
             return "redirect:/signin";
         }
         PlaylistDto created = userApi.createMyPlaylist(name);
-        flash.addFlashAttribute("success", "Плейлист «" + created.name() + "» создан");
+        flash.addFlashAttribute("success", messages.text("flash.playlist.created", created.name()));
         return "redirect:/playlists/" + created.id();
     }
 
@@ -85,7 +88,7 @@ public class PlaylistController {
             return "redirect:/signin";
         }
         playlistApi.addTrack(playlistId, musicId);
-        flash.addFlashAttribute("success", "Трек добавлен в плейлист");
+        flash.addFlashAttribute("success", messages.text("flash.playlist.added"));
         return "redirect:/music/" + musicId;
     }
 
@@ -95,7 +98,7 @@ public class PlaylistController {
             return "redirect:/signin";
         }
         playlistApi.addTrack(id, musicId);
-        flash.addFlashAttribute("success", "Трек добавлен в плейлист");
+        flash.addFlashAttribute("success", messages.text("flash.playlist.added"));
         return "redirect:/playlists/" + id;
     }
 
@@ -105,7 +108,7 @@ public class PlaylistController {
             return "redirect:/signin";
         }
         playlistApi.delete(id);
-        flash.addFlashAttribute("success", "Плейлист удалён");
+        flash.addFlashAttribute("success", messages.text("flash.playlist.deleted"));
         return "redirect:/playlists";
     }
 }

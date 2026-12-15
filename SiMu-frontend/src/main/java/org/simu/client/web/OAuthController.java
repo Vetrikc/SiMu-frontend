@@ -1,6 +1,7 @@
 package org.simu.client.web;
 
 import org.simu.client.api.AuthApi;
+import org.simu.client.api.Messages;
 import org.simu.client.config.BackendProperties;
 import org.simu.client.dto.MeResponse;
 import org.simu.client.dto.SigninResponse;
@@ -26,11 +27,13 @@ public class OAuthController {
     private final AuthApi authApi;
     private final SessionAuthStore session;
     private final BackendProperties backend;
+    private final Messages messages;
 
-    public OAuthController(AuthApi authApi, SessionAuthStore session, BackendProperties backend) {
+    public OAuthController(AuthApi authApi, SessionAuthStore session, BackendProperties backend, Messages messages) {
         this.authApi = authApi;
         this.session = session;
         this.backend = backend;
+        this.messages = messages;
     }
 
     @GetMapping("/oauth2/google")
@@ -44,7 +47,7 @@ public class OAuthController {
     public String callback(@RequestParam(required = false) String ticket,
                            RedirectAttributes flash) {
         if (ticket == null || ticket.isBlank()) {
-            flash.addFlashAttribute("error", "Ссылка входа не содержит тикет");
+            flash.addFlashAttribute("error", messages.text("flash.oauth.noTicket"));
             return "redirect:/signin";
         }
 
@@ -59,7 +62,7 @@ public class OAuthController {
         auth.setUsername(me.username());
         session.save(auth);
 
-        flash.addFlashAttribute("success", "Вы вошли через Google как " + me.username());
+        flash.addFlashAttribute("success", messages.text("flash.oauth.welcome", me.username()));
         return "redirect:/home";
     }
 }
